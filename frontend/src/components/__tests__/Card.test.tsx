@@ -2,13 +2,6 @@ import { render, screen } from '@testing-library/react'
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '../ui/Card'
 import '@testing-library/jest-dom'
 
-// Jest globals
-declare global {
-  const describe: typeof import('@jest/globals').describe
-  const it: typeof import('@jest/globals').it
-  const expect: typeof import('@jest/globals').expect
-}
-
 describe('Card Components', () => {
   it('renders Card with children', () => {
     render(<Card>Card content</Card>)
