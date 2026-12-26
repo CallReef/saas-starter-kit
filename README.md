@@ -1,5 +1,7 @@
 # SaaS Starter Kit
 
+[![CI](https://github.com/CallReef/saas-starter-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/CallReef/saas-starter-kit/actions/workflows/ci.yml)
+
 A comprehensive full-stack SaaS application built with FastAPI, React, and Stripe integration.
 
 > **Latest Update**: Upgraded to Next.js 16.0.1 and React 19.2.0 for improved performance and developer experience.
@@ -11,7 +13,7 @@ A comprehensive full-stack SaaS application built with FastAPI, React, and Strip
 - **Stripe Billing**: Subscription management with webhooks
 - **Teams & Collaboration**: Multi-tenant team management
 - **Admin Dashboard**: Analytics and revenue tracking
-- **Modern UI**: React + Vite + Tailwind CSS
+- **Modern UI**: Next.js 16 (App Router) with React 19 and Tailwind CSS
 
 ## 🛠 Tech Stack
 
@@ -39,14 +41,14 @@ A comprehensive full-stack SaaS application built with FastAPI, React, and Strip
 - Python 3.11+
 - Node.js 18+
 - PostgreSQL 14+
-- Bun (package manager)
+- Bun or npm (frontend package manager)
 - Docker & Docker Compose
 
 ### Option 1: Automated Setup (Recommended)
 
 ```bash
 # Clone the repository
-git clone <your-repo-url>
+git clone https://github.com/CallReef/saas-starter-kit.git
 cd saas-starter-kit
 
 # Run the setup script
@@ -61,20 +63,22 @@ docker-compose up
 #### Backend Setup
 ```bash
 cd backend
-bun install
+python -m venv venv
+source venv/bin/activate            # Windows: venv\Scripts\activate
+pip install -e .                    # installs the backend and its dependencies
 cp .env.example .env
 # Update .env with your configuration
 alembic upgrade head
-bun run dev
+uvicorn app.main:app --reload       # API on http://localhost:8000
 ```
 
 #### Frontend Setup
 ```bash
 cd frontend
-bun install
+bun install                        # or: npm install
 cp .env.local.example .env.local
 # Update .env.local with your configuration
-bun run dev
+bun run dev                        # or: npm run dev
 ```
 
 #### Database Setup
@@ -114,12 +118,18 @@ saas-starter-kit/
 ### Running Tests
 
 ```bash
-# Backend tests
-cd backend && bun run test
+# Backend tests (pytest)
+cd backend && python -m pytest tests/ -v
 
-# Frontend tests
-cd frontend && bun run test
+# Frontend tests (jest)
+cd frontend && npm test
 ```
+
+### Continuous Integration
+
+Every push runs the backend test suite, the frontend unit tests and a production
+build in GitHub Actions - see the badge at the top of this file. The workflow
+lives in [`.github/workflows/ci.yml`](.github/workflows/ci.yml).
 
 ### Database Migrations
 
