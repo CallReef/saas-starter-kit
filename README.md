@@ -167,6 +167,15 @@ Make sure to set the following environment variables in production:
 - `NEXTAUTH_SECRET` - NextAuth secret
 - `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` - Stripe publishable key
 
+## 📸 Live demo
+
+Screenshots captured from a local run of this project:
+
+[![saas-starter-kit demo](https://callreef-demos.space.mcode.io/assets/saas-starter-kit.png)](https://callreef-demos.space.mcode.io)
+
+**[View the full demo gallery →](https://callreef-demos.space.mcode.io)** — the other projects in this portfolio are captured there too.
+
 ## 📄 License
 
 MIT License - see LICENSE file for details.
+
